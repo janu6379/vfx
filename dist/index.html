@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JR.VFX — Editor & Audio Mixer</title>
+  <meta name="description" content="Professional video editing and audio mixing services by JR.VFX. Premium reels editing, audio mixing, and creative post-production." />
+  <meta name="keywords" content="video editor, audio mixer, reels editing, post-production, JR.VFX" />
+  <meta name="author" content="JR.VFX" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JR.VFX — Editor & Audio Mixer" />
+  <meta property="og:description" content="Premium video editing and audio mixing services. Book a session today." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JR.VFX — Editor & Audio Mixer" />
+  <meta name="twitter:description" content="Premium video editing and audio mixing services." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Razorpay Checkout -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Stylesheet -->
+  <script type="module" crossorigin src="/assets/main-BVzoBsu3.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/style-LsdK3oXS.js">
+  <link rel="modulepreload" crossorigin href="/assets/three-scene-DSl2TKFP.js">
+  <link rel="modulepreload" crossorigin href="/assets/api-Bak6rELS.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-D9eovA2L.css">
+</head>
+<body>
+  <!-- Three.js Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Scan-line overlay -->
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- Grid floor pattern -->
+  <div class="grid-pattern" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       MAIN SLIDES CONTAINER
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="slides-container" id="slides-container">
+
+    <!-- ── SLIDE 1: HERO ── -->
+    <section class="slide" id="hero">
+      <div class="slide-inner">
+        <p class="hero-pre-title">Welcome to the future of post-production</p>
+        <h1 class="hero-title">JR.VFX</h1>
+        <p class="hero-tagline">
+          <span class="tagline-text">Editor & Audio Mixer</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-number" data-target="150">0</div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">Certifications</div>
+          </div>
+        </div>
+
+        <div class="cta-buttons">
+          <button class="btn btn-primary" id="cta-portfolio">
+            <span>View My Work</span>
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+          <button class="btn btn-outline" id="cta-book">
+            <span>Book a Session</span>
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 2: PORTFOLIO ── -->
+    <section class="slide" id="portfolio">
+      <div class="slide-inner">
+        <div class="portfolio-header">
+          <p class="section-label">Selected Works</p>
+          <h2 class="section-title text-gradient">Portfolio</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">A curated collection of my best editing and audio mixing projects.</p>
+        </div>
+
+        <div class="category-filters" id="category-filters">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="reels">Reels</button>
+          <button class="filter-btn" data-category="video">Video</button>
+          <button class="filter-btn" data-category="audio">Audio</button>
+          <button class="filter-btn" data-category="motion">Motion</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 3: CREDENTIALS ── -->
+    <section class="slide" id="credentials">
+      <div class="slide-inner">
+        <div class="credentials-header">
+          <p class="section-label">Background</p>
+          <h2 class="section-title text-gradient">Credentials</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">Certified skills and academic foundations that power my craft.</p>
+        </div>
+
+        <div class="credentials-grid">
+          <!-- Certificates -->
+          <div class="certs-section">
+            <h4>Certificates</h4>
+            <div class="cert-cards" id="cert-cards">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Education Timeline -->
+          <div class="edu-section">
+            <h4>Education</h4>
+            <div class="timeline" id="education-timeline">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 4: BOOKING ── -->
+    <section class="slide" id="book">
+      <div class="slide-inner">
+        <div class="booking-header">
+          <p class="section-label">Get Started</p>
+          <h2 class="section-title text-gradient">Book a Session</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">Select a service and schedule your session. Secure payment via Stripe.</p>
+        </div>
+
+        <!-- Service Cards -->
+        <div class="services-grid" id="services-grid">
+          <div class="service-card" data-service="normal-reels" data-price="400">
+            <span class="service-card-icon">🎬</span>
+            <div class="service-card-name">Normal Reels</div>
+            <div class="service-card-price"><span class="currency">₹</span>400</div>
+          </div>
+          <div class="service-card" data-service="impressive-reels" data-price="500">
+            <span class="service-card-icon">✨</span>
+            <div class="service-card-name">Impressive Reels</div>
+            <div class="service-card-price"><span class="currency">₹</span>500</div>
+          </div>
+          <div class="service-card" data-service="premium-reels" data-price="600">
+            <span class="service-card-icon">💎</span>
+            <div class="service-card-name">Premium Reels</div>
+            <div class="service-card-price"><span class="currency">₹</span>600</div>
+          </div>
+          <div class="service-card" data-service="audio-basic" data-price="300">
+            <span class="service-card-icon">🎵</span>
+            <div class="service-card-name">Audio Mix Basic</div>
+            <div class="service-card-price"><span class="currency">₹</span>300</div>
+          </div>
+          <div class="service-card" data-service="audio-advanced" data-price="500">
+            <span class="service-card-icon">🎧</span>
+            <div class="service-card-name">Audio Mix Pro</div>
+            <div class="service-card-price"><span class="currency">₹</span>500</div>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form-wrapper glass-card">
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="book-name">Full Name</label>
+                <input type="text" id="book-name" class="form-input" placeholder="Your name" required />
+                <span class="form-error" id="error-name">Name is required</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="book-email">Email</label>
+                <input type="email" id="book-email" class="form-input" placeholder="you@example.com" required />
+                <span class="form-error" id="error-email">Valid email is required</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="book-phone">Phone</label>
+                <input type="tel" id="book-phone" class="form-input" placeholder="+91 XXXXX XXXXX" required />
+                <span class="form-error" id="error-phone">Phone number is required</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="book-date">Preferred Date</label>
+                <input type="date" id="book-date" class="form-input" required />
+                <span class="form-error" id="error-date">Date is required</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="book-time">Preferred Time</label>
+                <select id="book-time" class="form-select" required>
+                  <option value="">Select a time slot</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:30 AM">11:30 AM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="2:30 PM">2:30 PM</option>
+                  <option value="4:00 PM">4:00 PM</option>
+                  <option value="5:30 PM">5:30 PM</option>
+                </select>
+                <span class="form-error" id="error-time">Time slot is required</span>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="book-desc">Project Description</label>
+                <textarea id="book-desc" class="form-textarea" placeholder="Tell me about your project..." rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="pay-button-wrapper">
+              <button type="submit" class="pay-button" id="pay-button" disabled>
+                <span class="spinner"></span>
+                <span class="btn-text">Select a Service First</span>
+              </button>
+            </div>
+
+            <div class="booking-error" id="booking-error"></div>
+            <div class="booking-success" id="booking-success"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       NAVIGATION DOTS
+       ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="nav-dots" id="nav-dots" aria-label="Slide navigation">
+    <button class="nav-dot active" data-slide="0" aria-label="Hero section">
+      <span class="nav-dot-label">Home</span>
+    </button>
+    <button class="nav-dot" data-slide="1" aria-label="Portfolio section">
+      <span class="nav-dot-label">Portfolio</span>
+    </button>
+    <button class="nav-dot" data-slide="2" aria-label="Credentials section">
+      <span class="nav-dot-label">Credentials</span>
+    </button>
+    <button class="nav-dot" data-slide="3" aria-label="Book session">
+      <span class="nav-dot-label">Book</span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       LIGHTBOX MODAL
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="lightbox-overlay" id="lightbox-overlay">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">✕</button>
+    <div class="lightbox-content">
+      <img class="lightbox-image" id="lightbox-image" src="" alt="" />
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+</body>
+</html>

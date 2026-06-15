@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — JR.VFX</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <script type="module" crossorigin src="/assets/admin-CE-H9ozm.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/style-LsdK3oXS.js">
+  <link rel="modulepreload" crossorigin href="/assets/api-Bak6rELS.js">
+  <link rel="stylesheet" crossorigin href="/assets/style-D9eovA2L.css">
+  <link rel="stylesheet" crossorigin href="/assets/admin-CTeDfpg8.css">
+</head>
+<body class="admin-body">
+  <!-- Scan-line overlay -->
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       LOGIN SCREEN
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="login-page" id="login-page">
+    <div class="login-card frosted-panel">
+      <h1 class="login-logo">GK</h1>
+      <p class="login-subtitle">Admin Panel</p>
+
+      <form class="login-form" id="login-form">
+        <input type="text" class="form-input" id="login-username" placeholder="Username" required autocomplete="username" />
+        <input type="password" class="form-input" id="login-password" placeholder="Password" required autocomplete="current-password" />
+        <button type="submit" class="login-btn">Sign In</button>
+        <p class="login-error" id="login-error">Invalid credentials</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       ADMIN DASHBOARD
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="admin-container" id="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <h3 class="text-gradient">GK Admin</h3>
+        <p>Portfolio Manager</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-section="dashboard">
+          <span class="sidebar-link-icon">📊</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="sidebar-link" data-section="bookings">
+          <span class="sidebar-link-icon">📅</span>
+          <span>Bookings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-logout">
+        <button class="logout-btn" id="logout-btn">
+          <span>🚪</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- ── DASHBOARD SECTION ── -->
+      <div class="admin-section active" id="section-dashboard">
+        <h2 class="admin-page-title">Dashboard</h2>
+        <p class="admin-page-subtitle">Manage your portfolio content</p>
+
+        <!-- Stats -->
+        <div class="admin-stats" id="admin-stats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="stat-works">0</div>
+            <div class="admin-stat-label">Works</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="stat-certs">0</div>
+            <div class="admin-stat-label">Certificates</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="stat-bookings">0</div>
+            <div class="admin-stat-label">Bookings</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="stat-revenue">₹0</div>
+            <div class="admin-stat-label">Revenue</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="admin-tabs" id="dashboard-tabs">
+          <button class="admin-tab active" data-tab="works">Works</button>
+          <button class="admin-tab" data-tab="certificates">Certificates</button>
+          <button class="admin-tab" data-tab="education">Education</button>
+        </div>
+
+        <!-- Works Tab -->
+        <div class="tab-content active" id="tab-works">
+          <div class="section-header">
+            <h4>Portfolio Works</h4>
+            <button class="add-btn" id="add-work-btn">+ Add Work</button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="works-table-body">
+                <tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Certificates Tab -->
+        <div class="tab-content" id="tab-certificates" style="display:none;">
+          <div class="section-header">
+            <h4>Certificates</h4>
+            <button class="add-btn" id="add-cert-btn">+ Add Certificate</button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Issuer</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="certs-table-body">
+                <tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Education Tab -->
+        <div class="tab-content" id="tab-education" style="display:none;">
+          <div class="section-header">
+            <h4>Education</h4>
+            <button class="add-btn" id="add-edu-btn">+ Add Education</button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Degree</th>
+                  <th>Institution</th>
+                  <th>Year</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="edu-table-body">
+                <tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BOOKINGS SECTION ── -->
+      <div class="admin-section" id="section-bookings">
+        <h2 class="admin-page-title">Bookings & Payments</h2>
+        <p class="admin-page-subtitle">Manage client bookings and payment history</p>
+
+        <!-- Bookings sub-tabs -->
+        <div class="admin-tabs" id="bookings-tabs">
+          <button class="admin-tab active" data-tab="bookings-list">Bookings</button>
+          <button class="admin-tab" data-tab="payments-list">Payments</button>
+        </div>
+
+        <!-- Bookings List -->
+        <div class="tab-content active" id="tab-bookings-list">
+          <div class="filter-bar" id="booking-filters">
+            <button class="filter-btn active" data-status="all">All</button>
+            <button class="filter-btn" data-status="pending">Pending</button>
+            <button class="filter-btn" data-status="confirmed">Confirmed</button>
+            <button class="filter-btn" data-status="completed">Completed</button>
+            <button class="filter-btn" data-status="cancelled">Cancelled</button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Email</th>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-table-body">
+                <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Payments List -->
+        <div class="tab-content" id="tab-payments-list" style="display:none;">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Stripe ID</th>
+                </tr>
+              </thead>
+              <tbody id="payments-table-body">
+                <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       MODAL TEMPLATE
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal-panel frosted-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <form class="modal-form" id="modal-form">
+        <div id="modal-fields">
+          <!-- Dynamically populated -->
+        </div>
+        <div class="modal-form-actions">
+          <button type="button" class="modal-btn-cancel" id="modal-cancel-btn">Cancel</button>
+          <button type="submit" class="modal-btn-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Detail Modal -->
+  <div class="modal-overlay booking-detail-modal" id="booking-detail-modal">
+    <div class="modal-panel frosted-panel">
+      <div class="modal-header">
+        <h3>Booking Details</h3>
+        <button class="modal-close" id="detail-modal-close">✕</button>
+      </div>
+      <div class="detail-grid" id="booking-detail-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+</body>
+</html>
